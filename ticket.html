@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register to Get Ticket</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #f2dede, #dff0d8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    input {
+      padding: 10px;
+      margin: 10px;
+      width: 250px;
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .btn {
+      background-color: #00796b;
+      color: white;
+      padding: 12px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    .btn:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: #004d40;
+    }
+
+    .info {
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎫 Register to Get Your Ticket</h1>
+  <div class="info">Enter your name and mobile number to continue</div>
+
+  <input type="text" id="name" placeholder="Your Name" />
+  <input type="text" id="mobile" placeholder="Mobile Number" />
+
+  <button id="registerBtn" class="btn">Register</button>
+  <button id="getTicketBtn" class="btn" disabled>Get Ticket</button>
+  
+
+<script>
+    const nameInput = document.getElementById("name");
+    const mobileInput = document.getElementById("mobile");
+    const registerBtn = document.getElementById("registerBtn");
+    const getTicketBtn = document.getElementById("getTicketBtn");
+
+    registerBtn.addEventListener("click", function () {
+      const name = nameInput.value.trim();
+      const mobile = mobileInput.value.trim();
+
+      if (name === "" || mobile === "") {
+        alert("Please enter both name and mobile number.");
+        return;
+      }
+
+      if (!/^\d{10}$/.test(mobile)) {
+        alert("Mobile number must be 10 digits.");
+        return;
+      }
+
+      alert(`Welcome, ${name}! 🎉 You are registered.`);
+      getTicketBtn.disabled = false;
+      registerBtn.disabled = true;
+      nameInput.disabled = true;
+      mobileInput.disabled = true;
+    });
+
+    getTicketBtn.addEventListener("click", function () {
+      location.href = "game.html";
+    });
+  </script>
+
+</body>
+</html>
+
+
+ 
